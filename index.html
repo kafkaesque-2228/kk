@@ -1,0 +1,390 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:#0f0f0f;
+    height:100vh;
+    width:100vw;
+    position:relative;
+    color:white;
+}
+
+/* Animated background */
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    opacity:0.7;
+    animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+/* Intro screen */
+
+#intro{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:2;
+    transition:1.5s ease;
+}
+
+.clickText{
+    margin-top:30px;
+    color:#ffc1da;
+    letter-spacing:3px;
+    font-size:0.9rem;
+    animation:pulseText 2s infinite;
+}
+
+@keyframes pulseText{
+    0%{opacity:0.5;}
+    50%{opacity:1;}
+    100%{opacity:0.5;}
+}
+
+/* Beating heart */
+
+.heart{
+    position:relative;
+    width:120px;
+    height:120px;
+    background:#ff4d88;
+    transform:rotate(-45deg);
+    cursor:pointer;
+    animation:heartbeat 1.2s infinite;
+    box-shadow:0 0 50px rgba(255,77,136,0.7);
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:#ff4d88;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-60px;
+    left:0;
+}
+
+.heart::after{
+    left:60px;
+    top:0;
+}
+
+@keyframes heartbeat{
+    0%{
+        transform:rotate(-45deg) scale(1);
+    }
+
+    25%{
+        transform:rotate(-45deg) scale(1.08);
+    }
+
+    50%{
+        transform:rotate(-45deg) scale(1);
+    }
+
+    75%{
+        transform:rotate(-45deg) scale(1.12);
+    }
+
+    100%{
+        transform:rotate(-45deg) scale(1);
+    }
+}
+
+/* Heart explosion */
+
+.explode{
+    animation:explode 1s forwards;
+}
+
+@keyframes explode{
+    0%{
+        transform:rotate(-45deg) scale(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:rotate(-45deg) scale(8);
+        opacity:0;
+    }
+}
+
+/* Main content */
+
+#mainContent{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    z-index:3;
+    animation:fadeIn 2s ease;
+}
+
+/* Background image */
+
+.bgImage{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0.15;
+    z-index:-1;
+    filter:blur(4px);
+}
+
+/* Video */
+
+video{
+    width:90%;
+    max-width:400px;
+    border-radius:24px;
+    box-shadow:0 0 40px rgba(255,255,255,0.15);
+    margin-bottom:30px;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* Message card */
+
+.note{
+    width:90%;
+    max-width:500px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:30px;
+    text-align:center;
+    line-height:2;
+    color:#f2f2f2;
+    animation:fadeUp 2s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.title{
+    font-size:2rem;
+    margin-bottom:15px;
+    color:#ffc1da;
+}
+
+.end{
+    margin-top:20px;
+    color:#ff9fc5;
+    font-size:0.9rem;
+}
+
+/* Fade animation */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Animated Background -->
+
+<div class="stars" id="stars"></div>
+
+<!-- Intro -->
+
+<div id="intro">
+
+    <div class="heart" id="heart"></div>
+
+    <div class="clickText">
+        touch my heart ❤️
+    </div>
+
+</div>
+
+<!-- Main Content -->
+
+<div id="mainContent">
+
+    <!-- Background Photo -->
+    <img src="photo.jpeg" class="bgImage">
+
+    <!-- Video -->
+    <video controls autoplay>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <!-- Note -->
+
+    <div class="note">
+
+        <div class="title">
+            To My Favorite Person❤️
+        </div>
+
+        i have this image in my mind that whatever sound my soul makes must be similar to your laugh.
+
+        <br><br>
+
+       on the days i feel a little off it always brings me back pulls me to my center finely tunes my heart.
+
+        <br><br>
+
+        there isn't much this world can do your laughter couldn't fix.
+
+        <br><br>
+
+       i consider myself lucky for it every single day.
+
+        <br><br>
+
+        I LOVE YOU MY BABBYY
+
+        <div class="end">
+            ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Animated stars */
+
+const starsContainer = document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random()*100 + "vw";
+
+    star.style.top = Math.random()*100 + "vh";
+
+    star.style.animationDuration = (Math.random()*10 + 10) + "s";
+
+    star.style.animationDelay = Math.random()*5 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+/* Heart click */
+
+const heart = document.getElementById("heart");
+const intro = document.getElementById("intro");
+const mainContent = document.getElementById("mainContent");
+
+heart.addEventListener("click",()=>{
+
+    heart.classList.add("explode");
+
+    setTimeout(()=>{
+
+        intro.style.opacity="0";
+
+    },500);
+
+    setTimeout(()=>{
+
+        intro.style.display="none";
+
+        mainContent.style.display="flex";
+
+    },1500);
+
+});
+
+</script>
+
+</body>
+</html>
+```
